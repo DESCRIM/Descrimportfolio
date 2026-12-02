@@ -96,3 +96,13 @@ if ("IntersectionObserver" in window) {
     observer.observe(target);
   });
 }
+
+// SaaS-style entrance motion, respecting reduced-motion preferences.
+const heroMotion = document.querySelector(".hero-card");
+if (heroMotion && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  heroMotion.animate(
+    [{ opacity: 0, transform: "translateY(18px) scale(.985)" },
+     { opacity: 1, transform: "translateY(0) scale(1)" }],
+    { duration: 850, easing: "cubic-bezier(.2,.75,.25,1)", fill: "both" }
+  );
+}
