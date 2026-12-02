@@ -1,104 +1,97 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09090d">
-  <meta name="description" content="DESCRIM — стильный видеомонтаж: Reels, Motion, Gaming, Intro и другие форматы.">
-  <title>DESCRIM — Video Editor & Motion Designer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09090b" />
+  <meta name="description" content="Портфолио видеомонтажёра — motion, Minecraft, анимации и вертикальные видео." />
+  <title>DSGCHANE — Video Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
-  <header class="topbar">
-    <a class="wordmark" href="#home" aria-label="DESCRIM — главная">D<span>.</span></a>
+  <header class="header">
+    <a class="logo" href="#home" aria-label="На главную">DSG<span>.</span></a>
     <nav class="nav" aria-label="Основная навигация">
-      <a href="#work" data-i18n="navWork">Работы</a><a href="#about" data-i18n="navAbout">Обо мне</a>
-      <a href="#contact" data-i18n="navContact">Контакт</a>
+      <a href="#work">Работы</a>
+      <a href="#about">Обо мне</a>
+      <a href="#contact">Контакты</a>
     </nav>
-    <div class="top-actions">
-      <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">EN <span>↗</span></button>
-      <a class="contact-mini" href="https://t.me/WHYDESCR1M" target="_blank" rel="noopener">Let's talk <span>↗</span></a>
-    </div>
+    <a class="header-cta" href="https://t.me/WHYDESCR1M" target="_blank" rel="noreferrer">Связаться <span>↗</span></a>
+    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span></button>
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="hero-grid"></div>
+    <section class="hero section" id="home">
+      <div class="hero-topline"><span class="status-dot"></span> VIDEO EDITOR / MOTION DESIGN</div>
       <div class="hero-content">
-        <div class="eyebrow"><span class="status-dot"></span><span data-i18n="available">OPEN FOR PROJECTS</span></div>
-        <p class="hero-kicker" data-i18n="heroKicker">VIDEO EDITOR / MOTION DESIGNER</p>
-        <h1><span data-i18n="hello">Привет, я</span><br><span class="gradient-name">DESCRIM<span class="period">.</span></span></h1>
-        <p class="hero-description" data-i18n="heroDescription">Делаю стильный, а также уникальный монтаж, который выглядит дорого.</p>
-        <div class="hero-buttons">
-          <a class="button button-primary" href="#work"><span data-i18n="seeWork">Смотреть работы</span><span>↘</span></a>
-          <a class="button button-ghost" href="https://t.me/WHYDESCR1M" target="_blank" rel="noopener"><span data-i18n="writeMe">Написать мне</span><span>↗</span></a>
+        <p class="eyebrow">Визуальные истории. Точный ритм.</p>
+        <h1>Я превращаю<br /><span class="outline">кадры</span> в <span class="accent">эмоции.</span></h1>
+        <div class="hero-bottom">
+          <p class="hero-description">Привет, я <strong>DSGCHANE</strong> — видеомонтажёр. Создаю динамичные ролики, атмосферные эдиты и анимации, которые цепляют с первых секунд.</p>
+          <a class="round-link" href="#work" aria-label="Смотреть работы"><span>↓</span></a>
         </div>
       </div>
-      <div class="hero-side-note">CREATIVE CUTS · 2026</div>
-      <div class="scroll-cue"><span></span><small data-i18n="scroll">SCROLL TO EXPLORE</small></div>
-      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="hero-decoration" aria-hidden="true"><span>EDIT</span><span>·</span><span>CREATE</span><span>·</span><span>REPEAT</span></div>
+      <div class="hero-index">01 <i></i> 03</div>
     </section>
 
-    <section class="work-section section-wrap" id="work">
-      <div class="section-heading reveal">
-        <div><p class="section-label">01 / SELECTED WORK</p><h2 data-i18n="workTitle">Мои <em>работы</em></h2></div>
-        <p class="section-sub" data-i18n="workSub">Разные форматы. Один подход — внимание к деталям.</p>
+    <section class="work section" id="work">
+      <div class="section-heading">
+        <div><p class="eyebrow">SELECTED PROJECTS</p><h2>Мои <span class="accent">работы</span><sup>01</sup></h2></div>
+        <p class="section-note">Выбери направление<br />и посмотри мои работы</p>
       </div>
-      <div class="filter-row reveal" role="group" aria-label="Фильтр портфолио">
-        <button class="filter active" data-filter="all" data-i18n="all">Все</button>
-        <button class="filter" data-filter="reels">Reels</button>
-        <button class="filter" data-filter="motion">Motion</button>
-        <button class="filter" data-filter="gaming">Gaming</button>
-        <button class="filter" data-filter="intro">Intro</button>
-        <button class="filter" data-filter="other" data-i18n="other">Другое</button>
-      </div>
-      <div class="portfolio-grid" id="portfolioGrid">
-        <article class="project-card tall reveal" data-category="reels">
-          <div class="project-visual visual-reels"><span class="visual-index">01</span><div class="visual-copy"><small>SHORT FORM / 9:16</small><strong>REELS<br>THAT<br>HIT.</strong></div><span class="play-icon">▶</span></div>
-          <div class="project-meta"><div><h3>Reels / Shorts</h3><p data-i18n="reelsDesc">Динамика, ритм и удержание внимания</p></div><span>REELS</span></div>
+
+      <div class="category-heading"><span class="category-number">01 /</span><h3>Горизонтальные видео</h3><span class="category-line"></span><span class="category-ratio">16:9</span></div>
+      <div class="project-grid horizontal-grid">
+        <article class="project-card wide-card">
+          <button class="video-window" data-video="" aria-label="Открыть видео: Motion"><span class="window-top"><i></i><i></i><i></i><small>PROJECT_01 / MOTION</small></span><span class="video-art art-motion"><b>MOTION</b><em>MOVE WITH INTENT</em><span class="art-ring"></span></span><span class="play-icon">▶</span><span class="video-hint">Добавь ссылку на видео в script.js</span></button>
+          <div class="project-info"><div><h4>Моушен</h4><p>Motion design · Dynamic edit</p></div><span class="project-arrow">↗</span></div>
         </article>
-        <article class="project-card reveal" data-category="motion">
-          <div class="project-visual visual-motion"><span class="visual-index">02</span><div class="motion-rings"></div><div class="visual-copy"><small>DESIGN IN MOTION</small><strong>MOTION<br>LAB.</strong></div><span class="play-icon">▶</span></div>
-          <div class="project-meta"><div><h3>Motion Design</h3><p data-i18n="motionDesc">Графика, движение и визуальный характер</p></div><span>MOTION</span></div>
+        <article class="project-card">
+          <button class="video-window" data-video="" aria-label="Открыть видео: Minecraft"><span class="window-top"><i></i><i></i><i></i><small>PROJECT_02 / MINECRAFT</small></span><span class="video-art art-minecraft"><b>MINECRAFT</b><em>BLOCK BY BLOCK</em><span class="pixel-sun"></span><span class="pixel-ground"></span></span><span class="play-icon">▶</span><span class="video-hint">Добавь ссылку на видео в script.js</span></button>
+          <div class="project-info"><div><h4>Монтаж по Minecraft</h4><p>Gaming · Sync · Effects</p></div><span class="project-arrow">↗</span></div>
         </article>
-        <article class="project-card reveal" data-category="gaming">
-          <div class="project-visual visual-gaming"><span class="visual-index">03</span><div class="scanline"></div><div class="visual-copy"><small>GAMEPLAY / HIGHLIGHTS</small><strong>GAME<br>ON.</strong></div><span class="play-icon">▶</span></div>
-          <div class="project-meta"><div><h3>Gaming</h3><p data-i18n="gamingDesc">Хайлайты, эдиты и игровые ролики</p></div><span>GAMING</span></div>
+        <article class="project-card">
+          <button class="video-window" data-video="" aria-label="Открыть видео: Анимации"><span class="window-top"><i></i><i></i><i></i><small>PROJECT_03 / ANIMATION</small></span><span class="video-art art-animation"><b>ANIMATION</b><em>FRAME BY FRAME</em><span class="orb"></span></span><span class="play-icon">▶</span><span class="video-hint">Добавь ссылку на видео в script.js</span></button>
+          <div class="project-info"><div><h4>Анимации</h4><p>2D / 3D · Visual effects</p></div><span class="project-arrow">↗</span></div>
         </article>
-        <article class="project-card reveal" data-category="intro">
-          <div class="project-visual visual-intro"><span class="visual-index">04</span><div class="intro-star">✳</div><div class="visual-copy"><small>IDENTITY / OPENING</small><strong>MAKE<br>AN<br>IMPACT.</strong></div><span class="play-icon">▶</span></div>
-          <div class="project-meta"><div><h3>Intro / Outro</h3><p data-i18n="introDesc">Запоминающееся начало и финал</p></div><span>INTRO</span></div>
-        </article>
-        <article class="project-card reveal" data-category="other">
-          <div class="project-visual visual-ads"><span class="visual-index">05</span><div class="visual-copy"><small>COMMERCIAL / STORY</small><strong>YOUR<br>STORY.</strong></div><span class="play-icon">▶</span></div>
-          <div class="project-meta"><div><h3>Commercial / Other</h3><p data-i18n="otherDesc">Реклама, тизеры и авторские форматы</p></div><span>OTHER</span></div>
-        </article>
-        <article class="project-card reveal" data-category="motion">
-          <div class="project-visual visual-type"><span class="visual-index">06</span><div class="type-shape">Aa</div><div class="visual-copy"><small>TYPOGRAPHY / EXPERIMENT</small><strong>TYPE<br>IN<br>FLOW.</strong></div><span class="play-icon">▶</span></div>
-          <div class="project-meta"><div><h3>Typography / Edit</h3><p data-i18n="typeDesc">Эксперименты с типографикой и монтажом</p></div><span>EDIT</span></div>
+        <article class="project-card">
+          <button class="video-window" data-video="" aria-label="Открыть видео: Другие стили"><span class="window-top"><i></i><i></i><i></i><small>PROJECT_04 / EXPERIMENT</small></span><span class="video-art art-other"><b>YOUR IDEA</b><em>ANY STYLE. ANY STORY.</em><span class="crosshair">+</span></span><span class="play-icon">▶</span><span class="video-hint">Добавь ссылку на видео в script.js</span></button>
+          <div class="project-info"><div><h4>Другие стили</h4><p>Creative edits · Experiments</p></div><span class="project-arrow">↗</span></div>
         </article>
       </div>
-      <p class="portfolio-hint" data-i18n="replaceHint">Здесь — демонстрационные карточки. Замени их своими видео, превью и ссылками.</p>
+
+      <div class="category-heading vertical-heading"><span class="category-number">02 /</span><h3>Вертикальные видео</h3><span class="category-line"></span><span class="category-ratio">9:16</span></div>
+      <div class="project-grid vertical-grid">
+        <article class="project-card vertical-card"><button class="video-window" data-video="" aria-label="Открыть видео: Reels"><span class="window-top"><i></i><i></i><i></i><small>VERTICAL_01 / REELS</small></span><span class="video-art art-reels"><b>REELS</b><em>STOP THE SCROLL</em><span class="vertical-shape"></span></span><span class="play-icon">▶</span><span class="video-hint">Добавь ссылку на видео в script.js</span></button><div class="project-info"><div><h4>Рилс</h4><p>Short-form · Trending edit</p></div><span class="project-arrow">↗</span></div></article>
+        <article class="project-card vertical-card"><button class="video-window" data-video="" aria-label="Открыть видео: Вертикальные анимации"><span class="window-top"><i></i><i></i><i></i><small>VERTICAL_02 / ANIMATION</small></span><span class="video-art art-vanimation"><b>ANIMATE</b><em>MAKE IT MOVE</em><span class="vertical-orb"></span></span><span class="play-icon">▶</span><span class="video-hint">Добавь ссылку на видео в script.js</span></button><div class="project-info"><div><h4>Анимации</h4><p>Motion · Typography</p></div><span class="project-arrow">↗</span></div></article>
+        <article class="project-card vertical-card"><button class="video-window" data-video="" aria-label="Открыть видео: Другие вертикальные работы"><span class="window-top"><i></i><i></i><i></i><small>VERTICAL_03 / MIX</small></span><span class="video-art art-vmix"><b>SHORT CUT</b><em>FAST. CLEAN. IMPACT.</em><span class="vertical-lines"></span></span><span class="play-icon">▶</span><span class="video-hint">Добавь ссылку на видео в script.js</span></button><div class="project-info"><div><h4>Другие работы</h4><p>Shorts · TikTok · Reels</p></div><span class="project-arrow">↗</span></div></article>
+      </div>
+      <p class="portfolio-tip"><span>✳</span> Это шаблоны окон — замени их своими видео, чтобы портфолио стало полностью твоим.</p>
     </section>
 
-    <section class="about-section section-wrap" id="about">
-      <div class="about-mark reveal">D<span>.</span></div>
-      <div class="about-copy reveal"><p class="section-label">02 / THE EDITOR</p><h2 data-i18n="aboutTitle">Монтаж — это не просто склейка. <em>Это ощущение.</em></h2><p data-i18n="aboutText">Я превращаю исходный материал в цельную историю: выстраиваю темп, подбираю визуальный язык и добавляю детали, которые делают видео узнаваемым.</p><div class="skill-tags"><span>STORYTELLING</span><span>EDITING</span><span>MOTION</span><span>SOUND DESIGN</span></div></div>
+    <section class="about section" id="about">
+      <div class="section-heading"><div><p class="eyebrow">A LITTLE ABOUT ME</p><h2>Кадр за <span class="accent">кадром.</span><sup>02</sup></h2></div></div>
+      <div class="about-layout"><div class="about-mark">D<span>S</span>G</div><div class="about-copy"><p class="about-lead">Монтаж — это не просто склейка. Это <span class="accent">чувство темпа</span>, атмосферы и момента.</p><p>Работаю с разными форматами и стилями: от игровых видео и динамичных эдитов до моушен-дизайна и вертикального контента. Люблю экспериментировать и находить визуальный язык под каждую идею.</p><div class="skill-tags"><span>VIDEO EDITING</span><span>MOTION DESIGN</span><span>ANIMATION</span><span>SHORT-FORM</span></div></div></div>
     </section>
 
-    <section class="contact-section section-wrap" id="contact">
-      <p class="section-label reveal">03 / LET'S CREATE</p>
-      <h2 class="reveal" data-i18n="contactTitle">Есть идея?<br><em>Сделаем её заметной.</em></h2>
-      <a class="contact-cta reveal" href="https://t.me/WHYDESCR1M" target="_blank" rel="noopener"><span data-i18n="contactButton">Обсудить проект в Telegram</span><b>↗</b></a>
-      <p class="contact-handle">@WHYDESCR1M</p>
+    <section class="contact section" id="contact">
+      <div class="contact-top"><p class="eyebrow">LET'S MAKE SOMETHING</p><span class="contact-index">03 / CONTACT</span></div>
+      <h2>Есть идея?<br /><span class="outline">Давай</span> <span class="accent">сделаем.</span></h2>
+      <a class="contact-main-link" href="https://t.me/WHYDESCR1M" target="_blank" rel="noreferrer">Написать мне <span>↗</span></a>
+      <div class="social-grid">
+        <a class="social-card" href="https://t.me/Dsgchane" target="_blank" rel="noreferrer"><span class="social-label">TELEGRAM CHANNEL</span><strong>Telegram <span>↗</span></strong><small>Мой канал</small></a>
+        <a class="social-card" href="https://www.tiktok.com/d3scr1m" target="_blank" rel="noreferrer"><span class="social-label">SHORT VIDEOS</span><strong>TikTok <span>↗</span></strong><small>Мои короткие видео</small></a>
+        <a class="social-card" href="https://t.me/WHYDESCR1M" target="_blank" rel="noreferrer"><span class="social-label">DIRECT CONTACT</span><strong>Связь со мной <span>↗</span></strong><small>Обсудить проект</small></a>
+      </div>
+      <footer class="footer"><a class="logo" href="#home">DSG<span>.</span></a><p>DESIGNED TO MAKE YOU FEEL.</p><a href="#home" class="back-top">НАВЕРХ ↑</a><small>© <span id="year"></span> DSGCHANE</small></footer>
     </section>
   </main>
-  <footer><a class="wordmark" href="#home">D<span>.</span></a><p>© 2026 DESCRIM — <span data-i18n="footer">Сделано с вниманием к деталям.</span></p><a href="https://t.me/WHYDESCR1M" target="_blank" rel="noopener">TELEGRAM ↗</a></footer>
-  <script src="script.js" defer></script>
+  <div class="video-modal" aria-hidden="true"><button class="modal-close" aria-label="Закрыть видео">×</button><div class="modal-content"></div></div>
+  <script src="script.js"></script>
 </body>
 </html>

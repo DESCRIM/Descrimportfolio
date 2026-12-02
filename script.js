@@ -1,65 +1,96 @@
-const translations = {
-  ru: {
-    navWork:"Работы",navAbout:"Обо мне",navContact:"Контакт",available:"ОТКРЫТ К ПРОЕКТАМ",
-    heroKicker:"ВИДЕОМОНТАЖЁР / MOTION DESIGNER",hello:"Привет, я",
-    heroDescription:"Делаю стильный, а также уникальный монтаж, который выглядит дорого.",
-    seeWork:"Смотреть работы",writeMe:"Написать мне",scroll:"ЛИСТАЙТЕ НИЖЕ",
-    workTitle:"Мои <em>работы</em>",workSub:"Разные форматы. Один подход — внимание к деталям.",
-    all:"Все",other:"Другое",reelsDesc:"Динамика, ритм и удержание внимания",
-    motionDesc:"Графика, движение и визуальный характер",gamingDesc:"Хайлайты, эдиты и игровые ролики",
-    introDesc:"Запоминающееся начало и финал",otherDesc:"Реклама, тизеры и авторские форматы",
-    typeDesc:"Эксперименты с типографикой и монтажом",
-    replaceHint:"Здесь — демонстрационные карточки. Замени их своими видео, превью и ссылками.",
-    aboutTitle:"Монтаж — это не просто склейка. <em>Это ощущение.</em>",
-    aboutText:"Я превращаю исходный материал в цельную историю: выстраиваю темп, подбираю визуальный язык и добавляю детали, которые делают видео узнаваемым.",
-    contactTitle:"Есть идея?<br><em>Сделаем её заметной.</em>",contactButton:"Обсудить проект в Telegram",
-    footer:"Сделано с вниманием к деталям."
-  },
-  en: {
-    navWork:"Work",navAbout:"About",navContact:"Contact",available:"AVAILABLE FOR PROJECTS",
-    heroKicker:"VIDEO EDITOR / MOTION DESIGNER",hello:"Hi, I'm",
-    heroDescription:"I create stylish, unique edits with a premium look and feel.",
-    seeWork:"Explore work",writeMe:"Get in touch",scroll:"SCROLL TO EXPLORE",
-    workTitle:"Selected <em>work</em>",workSub:"Different formats. One approach — attention to detail.",
-    all:"All",other:"Other",reelsDesc:"Energy, rhythm and attention-grabbing cuts",
-    motionDesc:"Graphics, movement and visual identity",gamingDesc:"Highlights, edits and gaming videos",
-    introDesc:"Memorable openings and endings",otherDesc:"Commercials, teasers and creative formats",
-    typeDesc:"Experiments with typography and editing",
-    replaceHint:"Demo cards shown here. Replace them with your videos, thumbnails and links.",
-    aboutTitle:"Editing is more than a cut. <em>It's a feeling.</em>",
-    aboutText:"I turn raw footage into a cohesive story: shaping the pace, building a visual language and adding details that make each video stand out.",
-    contactTitle:"Got an idea?<br><em>Let's make it stand out.</em>",contactButton:"Discuss a project on Telegram",
-    footer:"Made with attention to detail."
-  }
+// Добавляй сюда ссылки на свои ролики.
+// Поддерживаются: YouTube / Vimeo embed-ссылки и прямые ссылки на MP4.
+// Пример YouTube: "https://www.youtube.com/embed/VIDEO_ID"
+// Пример MP4: "videos/my-edit.mp4"
+const videoLinks = {
+  motion: "",       // Моушен (горизонтальное)
+  minecraft: "",    // Minecraft (горизонтальное)
+  animation: "",    // Анимации (горизонтальное)
+  other: "",        // Другие стили (горизонтальное)
+  reels: "",        // Рилс (вертикальное)
+  verticalAnimation: "", // Анимации (вертикальное)
+  verticalOther: "" // Другие вертикальные работы
 };
-let currentLang = "ru";
-const langToggle = document.getElementById("langToggle");
-function setLanguage(lang){
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    const key=el.dataset.i18n;
-    if(translations[lang][key]) el.innerHTML=translations[lang][key];
-  });
-  langToggle.innerHTML = lang === "ru" ? 'EN <span>↗</span>' : 'RU <span>↗</span>';
-  langToggle.setAttribute("aria-label",lang === "ru" ? "Switch to English" : "Переключить на русский");
-}
-langToggle.addEventListener("click",()=>setLanguage(currentLang==="ru"?"en":"ru"));
 
-const filters=document.querySelectorAll(".filter");
-const cards=document.querySelectorAll(".project-card");
-filters.forEach(button=>button.addEventListener("click",()=>{
-  filters.forEach(item=>item.classList.toggle("active",item===button));
-  const category=button.dataset.filter;
-  cards.forEach(card=>card.classList.toggle("hidden",category!=="all"&&card.dataset.category!==category));
+const videoKeys = ["motion", "minecraft", "animation", "other", "reels", "verticalAnimation", "verticalOther"];
+const windows = document.querySelectorAll(".video-window");
+const modal = document.querySelector(".video-modal");
+const modalContent = document.querySelector(".modal-content");
+const closeButton = document.querySelector(".modal-close");
+
+windows.forEach((window, index) => {
+  const key = videoKeys[index];
+  const link = videoLinks[key];
+  if (link) {
+    window.dataset.video = link;
+    window.querySelector(".video-hint").textContent = "Нажми, чтобы смотреть";
+  }
+
+  window.addEventListener("click", () => {
+    const source = window.dataset.video.trim();
+    modalContent.replaceChildren();
+    if (!source) {
+      const message = document.createElement("p");
+      message.className = "modal-placeholder";
+      message.innerHTML = "Видео пока не добавлено.<br>Вставь ссылку в <code>videoLinks</code> в файле script.js";
+      modalContent.append(message);
+    } else if (/\.mp4($|\?)/i.test(source)) {
+      const video = document.createElement("video");
+      video.src = source;
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      modalContent.append(video);
+    } else {
+      const frame = document.createElement("iframe");
+      frame.src = source;
+      frame.title = "Видео из портфолио";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      modalContent.append(frame);
+    }
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  });
+});
+
+function closeModal() {
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden", "true");
+  modalContent.replaceChildren();
+  document.body.style.overflow = "";
+}
+closeButton.addEventListener("click", closeModal);
+modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
+
+const menuButton = document.querySelector(".menu-toggle");
+const nav = document.querySelector(".nav");
+menuButton.addEventListener("click", () => {
+  const isOpen = nav.classList.toggle("is-open");
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+});
+nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+  nav.classList.remove("is-open");
+  menuButton.setAttribute("aria-expanded", "false");
 }));
 
-// Reveal on scroll; gracefully show all content if IntersectionObserver is unavailable.
-if("IntersectionObserver" in window){
-  const observer=new IntersectionObserver((entries,obs)=>{
-    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");obs.unobserve(entry.target);}});
-  },{threshold:.12});
-  document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-}else{
-  document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));
+document.querySelector("#year").textContent = new Date().getFullYear();
+
+// Небольшое появление секций при прокрутке.
+const revealTargets = document.querySelectorAll(".project-card, .about-copy, .social-card");
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach(target => {
+    target.classList.add("reveal-ready");
+    observer.observe(target);
+  });
 }
