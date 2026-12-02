@@ -74,6 +74,8 @@ menuButton.addEventListener("click", () => {
 nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
   nav.classList.remove("is-open");
   menuButton.setAttribute("aria-expanded", "false");
+  nav.querySelectorAll("a").forEach(item => item.classList.remove("nav-active"));
+  link.classList.add("nav-active");
 }));
 
 document.querySelector("#year").textContent = new Date().getFullYear();
